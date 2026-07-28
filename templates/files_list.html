@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Скачанные файлы{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Локальный каталог</p>
+        <h1>Скачанные файлы</h1>
+        <p class="muted">Всего сохранено: {{ file_page.total }}</p>
+    </div>
+    <a class="button secondary" href="{{ url_for('download_page') }}">
+        К скачиванию
+    </a>
+</section>
+
+<section class="card files-card">
+    <div class="toolbar">
+        <button class="button secondary" id="select-page" type="button">
+            Выбрать страницу
+        </button>
+        <button class="button secondary" id="select-all" type="button">
+            Выбрать вообще все
+        </button>
+        <button class="button secondary" id="clear-selection" type="button">
+            Сбросить
+        </button>
+        <button class="button" id="calculate" type="button" disabled>
+            Произвести расчёты
+        </button>
+        <span class="selection-info" id="selection-info">Выбрано: 0</span>
+    </div>
+
+    {% if file_page.items %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th aria-label="Выбор"></th>
+                    <th>Имя файла</th>
+                    <th>Время скачивания, НСК</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in file_page.items %}
+                <tr>
+                    <td>
+                        <input
+                            class="file-checkbox"
+                            type="checkbox"
+                            data-file-id="{{ file.id }}"
+                            aria-label="Выбрать {{ file.name }}"
+                        >
+                    </td>
+                    <td class="file-name">{{ file.name }}</td>
+                    <td>{{ file.downloaded_at | nsk_datetime }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if file_page.pages > 1 %}
+    <nav class="pagination" aria-label="Пагинация">
+        {% if file_page.page > 1 %}
+        <a
+            class="page-link"
+            href="{{ url_for('files_page') }}?page={{ file_page.page - 1 }}&page_size={{ file_page.page_size }}"
+        >Назад</a>
+        {% endif %}
+
+        {% for page_number in pagination_items %}
+        {% if page_number is none %}
+        <span class="page-ellipsis" aria-hidden="true">…</span>
+        {% else %}
+        <a
+            class="page-link {% if page_number == file_page.page %}active{% endif %}"
+            href="{{ url_for('files_page') }}?page={{ page_number }}&page_size={{ file_page.page_size }}"
+        >{{ page_number }}</a>
+        {% endif %}
+        {% endfor %}
+
+        {% if file_page.page < file_page.pages %}
+        <a
+            class="page-link"
+            href="{{ url_for('files_page') }}?page={{ file_page.page + 1 }}&page_size={{ file_page.page_size }}"
+        >Вперёд</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="empty">
+        Файлов пока нет. Сначала запустите скачивание каталога.
+    </div>
+    {% endif %}
+</section>
+
+<section class="card results-card" id="results" hidden>
+    <h2>Общая статистика</h2>
+    <p class="alert" id="calculation-error" hidden></p>
+    <div class="digit-grid" id="total-statistics"></div>
+
+    <h2>Статистика по файлам</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Файл</th>
+                    {% for digit in range(10) %}
+                    <th>{{ digit }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody id="per-file-statistics"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

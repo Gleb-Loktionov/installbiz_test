@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Каталог файлов{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}?v=2">
+    <script src="{{ url_for('static', path='app.js') }}?v=2" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container nav" aria-label="Основная навигация">
+            <a class="brand" href="{{ url_for('download_page') }}">Digit Archive</a>
+            <div class="nav-links">
+                <a
+                    class="nav-link {% if request.url.path == '/' %}active{% endif %}"
+                    href="{{ url_for('download_page') }}"
+                >Скачивание</a>
+                <a
+                    class="nav-link {% if request.url.path == '/files' %}active{% endif %}"
+                    href="{{ url_for('files_page') }}"
+                >Файлы</a>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

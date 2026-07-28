@@ -1,0 +1,51 @@
+### --- Python & Execution --- ###
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.py,cover
+.Python
+
+### --- Environment & Secrets --- ###
+.ENV
+.env
+.env.local
+.env.dev
+.env.prod
+.env.*.local
+
+### --- Virtual Environments --- ###
+# Standard environments
+.venv/
+venv/
+env/
+ENV/
+/venv/
+# Backup environments
+env.bak/
+venv.bak/
+
+### --- Testing & Coverage --- ###
+.cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.hypothesis/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+htmlcov/
+cover/
+
+### --- Notebooks --- ###
+.ipynb_checkpoints/
+*.ipynb
+test.ipynb
+
+### --- IDEs & Editors --- ###
+# JetBrains
+.idea/
+# VS Code
+.vscode/

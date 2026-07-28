@@ -1,0 +1,33 @@
+# Git / VCS
+.git
+.gitignore
+
+# Python
+.venv
+__pycache__
+*.py[cod]
+*$py.class
+*.egg-info
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea
+.vscode
+*.swp
+.DS_Store
+
+# Docs / local tooling (not needed in image)
+README.md
+Makefile
+.dockerignore
+Dockerfile
+docker-compose.yml

@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-installbiz}
+      POSTGRES_USER: ${POSTGRES_USER:-installbiz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-installbiz}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-installbiz} -d ${POSTGRES_DB:-installbiz}
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-installbiz}
+      POSTGRES_USER: ${POSTGRES_USER:-installbiz}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-installbiz}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      REMOTE_API_BASE_URL: ${REMOTE_API_BASE_URL:-http://host.docker.internal:8080}
+      CANDIDATE_ID: ${CANDIDATE_ID:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

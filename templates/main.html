@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Скачивание данных{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <article class="card hero-copy">
+        <p class="eyebrow">Удалённый каталог</p>
+        <h1>Скачайте и проверьте весь набор данных</h1>
+        <p class="lead">
+            Сервис последовательно получает документы, безопасно сохраняет их
+            и подтверждает загрузку удалённому API. Ограничения частоты и
+            временные блокировки обрабатываются автоматически.
+        </p>
+        <div class="download-actions">
+            <button class="button" id="start-download" type="button">
+                Скачать данные
+            </button>
+            <button
+                class="button secondary danger"
+                id="cancel-download"
+                type="button"
+                hidden
+            >
+                Отменить
+            </button>
+        </div>
+    </article>
+
+    <aside class="card status-card" aria-live="polite">
+        <div class="status-head">
+            <h2>Состояние процесса</h2>
+            <span class="badge" id="job-status">Не запускалось</span>
+        </div>
+        <div class="metric">
+            <strong id="job-progress">0 из 0</strong>
+            <span class="muted">скачано из полученных названий</span>
+        </div>
+        <div class="progress" aria-hidden="true">
+            <div class="progress-bar" id="job-progress-bar"></div>
+        </div>
+        <div class="meta-list">
+            <span>Старт по НСК: <b id="job-started-at">—</b></span>
+            <span>Следующая попытка: <b id="job-retry-at">—</b></span>
+        </div>
+        <p class="alert" id="job-error" hidden></p>
+    </aside>
+</section>
+{% endblock %}
